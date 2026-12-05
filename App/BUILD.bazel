@@ -1,6 +1,7 @@
 load("@rules_apple//apple:macos.bzl", "macos_application")
 load("@rules_cc//cc:objc_library.bzl", "objc_library")
 load("@rules_swift//swift:swift_library.bzl", "swift_library")
+load("@rules_swift//swift:swift_test.bzl", "swift_test")
 
 # Small Objective-C helpers used by the UI layer: headphone volume sync, reading the format of Apple Music's current track
 objc_library(
@@ -123,5 +124,13 @@ macos_application(
     deps = [
         ":AppLib",
         "//:optional_codecs",
+    ],
+)
+
+swift_test(
+    name = "audio_capture_mode_test",
+    srcs = [
+        "Sources/AudioCaptureMode.swift",
+        "Tests/AudioCaptureModeTests.swift",
     ],
 )

@@ -251,5 +251,15 @@
   "Enjoying Blue Bloom?": "喜欢 Blue Bloom 吗？",
   "A star on GitHub helps others find it.": "在 GitHub 点个 Star，能让更多人发现它。",
   "No Thanks": "不了，谢谢",
-  "Blue Bloom only connects to GitHub to check for updates (can be turned off in General settings). It collects no data; its log stays on this Mac.": "Blue Bloom 仅在检查更新时连接 GitHub（可在“通用”设置中关闭）。不收集任何数据，日志只保留在这台 Mac 上。"
+  "Blue Bloom only connects to GitHub to check for updates (can be turned off in General settings). It collects no data; its log stays on this Mac.": "Blue Bloom 仅在检查更新时连接 GitHub（可在“通用”设置中关闭）。不收集任何数据，日志只保留在这台 Mac 上。",
+  "Allow Blue Bloom in System Settings › Privacy & Security › Screen & System Audio Recording, then retry. If access is already allowed, check the log for details.": "在「系统设置」›「隐私与安全性」›「屏幕与系统音频录制」中允许 Blue Bloom，然后重试。如果已授权，请查看日志。",
+  "Audio capture": "音频采集",
+  "Capture system audio with macOS permission. No administrator password is required.": "获得 macOS 授权后即可采集系统音频，无需管理员密码。",
+  "Couldn't capture system audio": "无法采集系统音频",
+  "Driverless": "免驱动",
+  "Driverless mode follows the system output’s sample rate. Adjust volume on your headphones.": "免驱动模式使用系统输出的采样率。请在耳机上调节音量。",
+  "Use Driverless": "使用免驱动模式",
+  "Use driverless audio": "使用免驱动音频",
+  "Virtual audio device": "虚拟音频设备",
+  "You can capture system audio with macOS permission or install a virtual audio device with an administrator password.": "你可以允许 Blue Bloom 采集系统音频，也可以使用管理员密码安装虚拟音频设备。"
 }

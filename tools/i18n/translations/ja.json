@@ -251,5 +251,15 @@
   "Enjoying Blue Bloom?": "Blue Bloom を気に入りましたか？",
   "A star on GitHub helps others find it.": "GitHub で Star を付けると、他の人も見つけやすくなります。",
   "No Thanks": "いいえ",
-  "Blue Bloom only connects to GitHub to check for updates (can be turned off in General settings). It collects no data; its log stays on this Mac.": "Blue Bloom はアップデート確認時のみ GitHub に接続します（「一般」設定でオフにできます）。データは収集せず、ログはこの Mac 内に留まります。"
+  "Blue Bloom only connects to GitHub to check for updates (can be turned off in General settings). It collects no data; its log stays on this Mac.": "Blue Bloom はアップデート確認時のみ GitHub に接続します（「一般」設定でオフにできます）。データは収集せず、ログはこの Mac 内に留まります。",
+  "Allow Blue Bloom in System Settings › Privacy & Security › Screen & System Audio Recording, then retry. If access is already allowed, check the log for details.": "「システム設定」›「プライバシーとセキュリティ」›「画面とシステムオーディオの収録」でBlue Bloomを許可してから、もう一度お試しください。すでに許可している場合は、ログをご確認ください。",
+  "Audio capture": "オーディオの取り込み",
+  "Capture system audio with macOS permission. No administrator password is required.": "macOSで許可するとシステムオーディオを取り込めます。管理者パスワードは不要です。",
+  "Couldn't capture system audio": "システムオーディオを取り込めませんでした",
+  "Driverless": "ドライバーなし",
+  "Driverless mode follows the system output’s sample rate. Adjust volume on your headphones.": "ドライバーなしのモードでは、システム出力のサンプルレートを使用します。音量はヘッドフォンで調整してください。",
+  "Use Driverless": "ドライバーなしで使用",
+  "Use driverless audio": "ドライバーなしでオーディオを使用",
+  "Virtual audio device": "仮想オーディオデバイス",
+  "You can capture system audio with macOS permission or install a virtual audio device with an administrator password.": "macOSで許可してシステムオーディオを取り込むか、管理者パスワードを使って仮想オーディオデバイスをインストールできます。"
 }

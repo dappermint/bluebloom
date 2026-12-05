@@ -24,6 +24,7 @@ typedef NS_ENUM(NSInteger, LinkStatus) {
     LinkStatusSystem,          // Headphones left for macOS to connect (in auto mode our codec is no better than the system's) (StreamController)
     LinkStatusBusy,            // Headphones refuse to open a stream: multipoint headphones are giving audio to another device; the user retries (StreamController)
     LinkStatusStandby,         // Nothing requested: waiting for the headphones to connect to this Mac by themselves (see waitForLink)
+    LinkStatusCaptureFailed,   // System audio capture failed; retry at the user's request
 };
 
 // Why the most preferred codec was not used
@@ -45,6 +46,7 @@ enum {
     SourceExitHeadsetBusy = 11,
     SourceExitRetryNow = 12,        // User clicked "Retry Now": end the current session and start a new one immediately
     SourceExitStallRecovery = 14,   // Media channel stalled and headphones did not answer ABORT: force baseband disconnect and reconnect actively
+    SourceExitCaptureFailed = 15,   // The system audio tap could not be created or started
 };
 
 // UID of the virtual device, matches kDeviceUID in Driver/BlueBloomDevice.c

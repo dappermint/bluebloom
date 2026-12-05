@@ -45,6 +45,7 @@ enum Diagnostics {
         lines.append("experiments: \(BBExperiments.shared.summary)\(UserDefaults.standard.object(forKey: "BraceOnUserReturn") as? Bool == false ? "; bracing on user return off" : "")")
 
         section("Audio")
+        lines.append("capture mode: \(settings.audioCaptureMode.rawValue)")
         let driver: String
         switch model.driverState {
         case .current: driver = "installed (\(DriverManager.version(at: DriverManager.installedPath) ?? "?"))"

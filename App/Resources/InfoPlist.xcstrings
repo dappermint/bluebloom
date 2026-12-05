@@ -55,6 +55,60 @@
         }
       }
     },
+    "NSAudioCaptureUsageDescription": {
+      "comment": "System audio permission prompt for driverless mode",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im treiberlosen Modus nimmt Blue Bloom das Systemaudio deines Macs auf und sendet es an deinen Bluetooth-Kopfhörer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue Bloom captures your Mac’s system audio in driverless mode and sends it to your Bluetooth headphones."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue Bloom captura el audio del sistema de tu Mac en el modo sin controlador y lo envía a tus auriculares Bluetooth."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En mode sans pilote, Blue Bloom capture l’audio du système de votre Mac et l’envoie à votre casque Bluetooth."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue BloomはドライバーなしのモードでMacのシステムオーディオを取り込み、Bluetoothヘッドフォンに送信します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue Bloom은 드라이버 없는 모드에서 Mac의 시스템 오디오를 캡처해 Bluetooth 헤드폰으로 보냅니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue Bloom 在免驱动模式下采集 Mac 的系统音频，并将其传送到你的蓝牙耳机。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue Bloom 在免驅動程式模式下擷取 Mac 的系統音訊，並將音訊傳送至你的藍牙耳機。"
+          }
+        }
+      }
+    },
     "NSBluetoothAlwaysUsageDescription": {
       "comment": "Bluetooth 权限弹窗里的用途说明",
       "extractionState": "manual",

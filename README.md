@@ -37,7 +37,7 @@ Blue Bloom is a menu bar app that streams your Mac's audio to Bluetooth headphon
 ## How it works
 
 - Blue Bloom talks to the macOS Bluetooth daemon directly and opens the A2DP channels to your headphones itself, so it can choose the codec and bitrate. It also holds the hands-free and remote control channels, so macOS doesn't switch the headphones to call mode and the volume and buttons go through Blue Bloom.
-- It adds a virtual audio device named **Blue Bloom**, which is there while Blue Bloom runs. Audio that apps play to it is encoded and streamed to the headphones.
+- In virtual audio device mode, apps play to **Blue Bloom**, which encodes and streams the audio to your headphones. Driverless mode captures system audio with a Core Audio tap and mutes the regular output while the tap is active.
 - When you quit Blue Bloom or turn it off, the headphones go back to macOS. If the music was playing through Blue Bloom, it is paused first and the sound output goes back to the previous device.
 
 ## Limitations
@@ -52,9 +52,16 @@ Blue Bloom is a menu bar app that streams your Mac's audio to Bluetooth headphon
 
 1. Download `BlueBloom-<version>.dmg` from [Releases](https://github.com/jonathanlu98/bluebloom/releases), open it and drag Blue Bloom to Applications.
 2. Open Blue Bloom. It isn't signed with an Apple Developer ID yet, so macOS blocks it the first time: go to **System Settings › Privacy & Security** and click **Open Anyway**.
-3. Allow Bluetooth access, read the first-run notice, and install the Blue Bloom audio device when asked. This needs an administrator password once.
+3. Allow Bluetooth access and read the first-run notice.
+4. Choose **Use Driverless** in the menu bar or install the Blue Bloom audio device with an administrator password.
 
 After each update macOS asks for Bluetooth access again, because the app isn't signed with a Developer ID yet.
+
+### Use driverless audio
+
+In **Settings › Audio › Audio capture**, select **Driverless**. Allow system audio recording when macOS asks on the first connection. If you hear silence in the headphones, check Blue Bloom under **System Settings › Privacy & Security › Screen & System Audio Recording**, then reconnect.
+
+Driverless mode uses the system output's sample rate. Adjust volume on your headphones. When capture stops, macOS plays through its regular output again. For manual sample rate controls and Mac volume sync, select **Virtual audio device**.
 
 ### Build from source
 

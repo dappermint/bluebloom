@@ -1648,6 +1648,52 @@
         }
       }
     },
+    "Allow Blue Bloom in System Settings › Privacy & Security › Screen & System Audio Recording, then retry. If access is already allowed, check the log for details.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube Blue Bloom den Zugriff unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- & Systemaudioaufnahme und versuche es erneut. Wenn der Zugriff bereits erlaubt ist, findest du Details im Protokoll."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite el acceso de Blue Bloom en Ajustes del Sistema › Privacidad y seguridad › Grabación de pantalla y audio del sistema y vuelve a intentarlo. Si ya tiene acceso, consulta el registro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez Blue Bloom dans Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran et de l’audio du système, puis réessayez. Si l’accès est déjà autorisé, consultez le journal."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「システム設定」›「プライバシーとセキュリティ」›「画面とシステムオーディオの収録」でBlue Bloomを許可してから、もう一度お試しください。すでに許可している場合は、ログをご確認ください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 설정 › 개인정보 보호 및 보안 › 화면 및 시스템 오디오 녹음에서 Blue Bloom을 허용한 후 다시 시도하세요. 이미 허용했다면 로그를 확인하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「系统设置」›「隐私与安全性」›「屏幕与系统音频录制」中允许 Blue Bloom，然后重试。如果已授权，请查看日志。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「系統設定」›「隱私權與安全性」›「螢幕與系統音訊錄製」中允許 Blue Bloom，然後再試一次。如果已允許存取，請查看記錄。"
+          }
+        }
+      }
+    },
     "Allow Bluetooth access": {
       "localizations": {
         "de": {
@@ -1920,6 +1966,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "音訊裝置"
+          }
+        }
+      }
+    },
+    "Audio capture": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audioaufnahme"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura de audio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture audio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーディオの取り込み"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오디오 캡처"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音频采集"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音訊擷取"
           }
         }
       }
@@ -2933,6 +3025,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "連線繁忙時可能斷續，自適應更穩定"
+          }
+        }
+      }
+    },
+    "Capture system audio with macOS permission. No administrator password is required.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimm Systemaudio mit der Erlaubnis von macOS auf. Ein Administratorpasswort ist nicht erforderlich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura el audio del sistema con permiso de macOS. No se necesita una contraseña de administrador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturez l’audio du système avec l’autorisation de macOS. Aucun mot de passe administrateur n’est requis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSで許可するとシステムオーディオを取り込めます。管理者パスワードは不要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS에서 허용하면 시스템 오디오를 캡처할 수 있습니다. 관리자 암호는 필요하지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获得 macOS 授权后即可采集系统音频，无需管理员密码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取得 macOS 授權後即可擷取系統音訊，無須管理者密碼。"
           }
         }
       }
@@ -4088,6 +4226,52 @@
         }
       }
     },
+    "Couldn't capture system audio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemaudio konnte nicht aufgenommen werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo capturar el audio del sistema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de capturer l’audio du système"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムオーディオを取り込めませんでした"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 오디오를 캡처할 수 없음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法采集系统音频"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法擷取系統音訊"
+          }
+        }
+      }
+    },
     "Couldn't check for updates.": {
       "localizations": {
         "de": {
@@ -4774,6 +4958,98 @@
           "stringUnit": {
             "state": "translated",
             "value": "下載…"
+          }
+        }
+      }
+    },
+    "Driverless": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Treiber"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin controlador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans pilote"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドライバーなし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "드라이버 없이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免驱动"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免驅動程式"
+          }
+        }
+      }
+    },
+    "Driverless mode follows the system output’s sample rate. Adjust volume on your headphones.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der treiberlose Modus verwendet die Abtastrate der Systemausgabe. Stelle die Lautstärke am Kopfhörer ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modo sin controlador usa la frecuencia de muestreo de la salida del sistema. Ajusta el volumen en los auriculares."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mode sans pilote suit la fréquence d’échantillonnage de la sortie système. Réglez le volume sur votre casque."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドライバーなしのモードでは、システム出力のサンプルレートを使用します。音量はヘッドフォンで調整してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "드라이버 없는 모드는 시스템 출력의 샘플률을 사용합니다. 헤드폰에서 음량을 조절하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免驱动模式使用系统输出的采样率。请在耳机上调节音量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免驅動程式模式使用系統輸出的取樣率。請在耳機上調整音量。"
           }
         }
       }
@@ -5883,6 +6159,7 @@
       }
     },
     "It adds a virtual audio device named Blue Bloom. Installing it needs an administrator password once.": {
+      "extractionState": "stale",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -11179,6 +11456,98 @@
         }
       }
     },
+    "Use Driverless": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Treiber fortfahren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar sin controlador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser sans pilote"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドライバーなしで使用"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "드라이버 없이 사용"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用免驱动模式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用免驅動程式模式"
+          }
+        }
+      }
+    },
+    "Use driverless audio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio ohne Treiber verwenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar audio sin controlador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser l’audio sans pilote"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドライバーなしでオーディオを使用"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "드라이버 없이 오디오 사용"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用免驱动音频"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用免驅動程式音訊"
+          }
+        }
+      }
+    },
     "Variable bitrate": {
       "localizations": {
         "de": {
@@ -11273,6 +11642,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本 %@ (%@)"
+          }
+        }
+      }
+    },
+    "Virtual audio device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virtuelles Audiogerät"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivo de audio virtual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Périphérique audio virtuel"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仮想オーディオデバイス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가상 오디오 기기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "虚拟音频设备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "虛擬音訊裝置"
           }
         }
       }
@@ -11779,6 +12194,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi-Fi 處於 2.4 GHz —— 切換至 5 GHz 更穩定"
+          }
+        }
+      }
+    },
+    "You can capture system audio with macOS permission or install a virtual audio device with an administrator password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst Systemaudio mit der Erlaubnis von macOS aufnehmen oder mit einem Administratorpasswort ein virtuelles Audiogerät installieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes capturar el audio del sistema con permiso de macOS o instalar un dispositivo de audio virtual con una contraseña de administrador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez capturer l’audio du système avec l’autorisation de macOS ou installer un périphérique audio virtuel avec un mot de passe administrateur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSで許可してシステムオーディオを取り込むか、管理者パスワードを使って仮想オーディオデバイスをインストールできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS에서 허용해 시스템 오디오를 캡처하거나 관리자 암호로 가상 오디오 기기를 설치할 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以允许 Blue Bloom 采集系统音频，也可以使用管理员密码安装虚拟音频设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以允許 Blue Bloom 擷取系統音訊，或使用管理者密碼安裝虛擬音訊裝置。"
           }
         }
       }

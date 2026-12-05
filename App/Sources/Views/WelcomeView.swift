@@ -21,7 +21,7 @@ struct WelcomeView: View {
             VStack(alignment: .leading, spacing: 12) {
                 item("headphones", "It takes your headphones' Bluetooth audio over from macOS to stream it with better codecs. When you quit or turn it off, the headphones go back to macOS. Headphones that only support codecs macOS already uses stay with macOS.")
                 item("mic.slash", "While Blue Bloom is connected, other apps can't use the headphones' microphone — calls, dictation and recording included.")
-                item("hifispeaker", "It adds a virtual audio device named Blue Bloom. Installing it needs an administrator password once.")
+                item("hifispeaker", "You can capture system audio with macOS permission or install a virtual audio device with an administrator password.")
                 item("exclamationmark.triangle", "It relies on private macOS interfaces, so a macOS update can break it. If that happens, turn Blue Bloom off or quit it.")
                 item("trash", "To remove it completely, use Uninstall Blue Bloom in Settings › Advanced.")
             }

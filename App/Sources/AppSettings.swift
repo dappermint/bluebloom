@@ -6,6 +6,7 @@ import Observation
 enum SettingsKey {
     static let enabled = "Enabled"
     static let activeDevice = "ActiveDevice"
+    static let audioCaptureMode = "AudioCaptureMode"
     static let sampleRateMode = "SampleRateMode"
     static let maxSampleRate = "MaxSampleRate"
     static let codecPriority = "CodecPriority"
@@ -58,6 +59,7 @@ final class AppSettings {
 
     var enabled: Bool { didSet { defaults.set(enabled, forKey: SettingsKey.enabled) } }
     var activeDevice: String? { didSet { defaults.set(activeDevice, forKey: SettingsKey.activeDevice) } }
+    var audioCaptureMode: AudioCaptureMode { didSet { defaults.set(audioCaptureMode.rawValue, forKey: SettingsKey.audioCaptureMode) } }
     var sampleRateMode: SampleRateMode { didSet { defaults.set(sampleRateMode.rawValue, forKey: SettingsKey.sampleRateMode) } }
     var maxSampleRate: Double { didSet { defaults.set(maxSampleRate, forKey: SettingsKey.maxSampleRate) } }
     // Only codecs compiled into this build; codecs not compiled in (codec plugins) keep their place in storedPriority,
@@ -121,6 +123,7 @@ final class AppSettings {
         ])
         enabled = defaults.bool(forKey: SettingsKey.enabled)
         activeDevice = defaults.string(forKey: SettingsKey.activeDevice)
+        audioCaptureMode = AudioCaptureMode(storedValue: defaults.string(forKey: SettingsKey.audioCaptureMode))
         sampleRateMode = SampleRateMode(rawValue: defaults.string(forKey: SettingsKey.sampleRateMode) ?? "") ?? .followSource
         maxSampleRate = defaults.double(forKey: SettingsKey.maxSampleRate)
         // Add newly compiled-in codecs (e.g. a newly added codec plugin) to the stored order: by its declared rank, insert it after the last existing codec ranked ahead of it

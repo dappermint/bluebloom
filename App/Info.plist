@@ -40,6 +40,8 @@
 	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Blue Bloom connects to your Bluetooth headphones to stream audio with high-quality codecs such as LDAC and aptX.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Blue Bloom captures your Mac’s system audio in driverless mode and sends it to your Bluetooth headphones.</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>Blue Bloom reads the sample rate of the current Apple Music track so it can match it, and asks for administrator permission to install its virtual audio device.</string>
 </dict>

@@ -251,5 +251,15 @@
   "Enjoying Blue Bloom?": "喜歡 Blue Bloom 嗎？",
   "A star on GitHub helps others find it.": "在 GitHub 給顆星，能讓更多人發現它。",
   "No Thanks": "不用了，謝謝",
-  "Blue Bloom only connects to GitHub to check for updates (can be turned off in General settings). It collects no data; its log stays on this Mac.": "Blue Bloom 僅在檢查更新時連線 GitHub（可在「一般」設定中關閉）。不收集任何資料，記錄檔只保留在這台 Mac 上。"
+  "Blue Bloom only connects to GitHub to check for updates (can be turned off in General settings). It collects no data; its log stays on this Mac.": "Blue Bloom 僅在檢查更新時連線 GitHub（可在「一般」設定中關閉）。不收集任何資料，記錄檔只保留在這台 Mac 上。",
+  "Allow Blue Bloom in System Settings › Privacy & Security › Screen & System Audio Recording, then retry. If access is already allowed, check the log for details.": "在「系統設定」›「隱私權與安全性」›「螢幕與系統音訊錄製」中允許 Blue Bloom，然後再試一次。如果已允許存取，請查看記錄。",
+  "Audio capture": "音訊擷取",
+  "Capture system audio with macOS permission. No administrator password is required.": "取得 macOS 授權後即可擷取系統音訊，無須管理者密碼。",
+  "Couldn't capture system audio": "無法擷取系統音訊",
+  "Driverless": "免驅動程式",
+  "Driverless mode follows the system output’s sample rate. Adjust volume on your headphones.": "免驅動程式模式使用系統輸出的取樣率。請在耳機上調整音量。",
+  "Use Driverless": "使用免驅動程式模式",
+  "Use driverless audio": "使用免驅動程式音訊",
+  "Virtual audio device": "虛擬音訊裝置",
+  "You can capture system audio with macOS permission or install a virtual audio device with an administrator password.": "你可以允許 Blue Bloom 擷取系統音訊，或使用管理者密碼安裝虛擬音訊裝置。"
 }

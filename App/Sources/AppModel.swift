@@ -43,6 +43,7 @@ final class AppModel {
     private(set) var blueBloomIsOutput = false
     private(set) var outputName: String?
     private(set) var installingDriver = false
+    private(set) var changingCaptureMode = false
     private(set) var installingAwdlHelper = false
     // Why the uninstall didn't finish (usually the administrator password prompt was cancelled); Settings shows an alert from it
     var uninstallError: String?
@@ -101,6 +102,7 @@ final class AppModel {
         case .streaming: return "streaming"
         case .idle: return "idle"
         case .failed: return "attempt failed"
+        case .captureFailed: return "system audio capture failed"
         case .standby: return "standby"
         case .stopped: return "stopped"
         case .system: return "handed to macOS"
@@ -111,6 +113,7 @@ final class AppModel {
 
     // The latest first-run notice hasn't been accepted yet: don't take over the headphones yet
     var noticePending: Bool { settings.acceptedNotice < WelcomeView.noticeVersion }
+    var usesVirtualDevice: Bool { settings.audioCaptureMode.usesVirtualDevice }
     // The macOS version is untested and the user hasn't agreed to try it: don't take over the headphones yet (leave them to macOS)
     var systemUntested: Bool { !Compatibility.isTested && settings.untestedSystemAllowed != Compatibility.majorVersion }
     private(set) var loginItemEnabled = LoginItem.enabled
@@ -143,6 +146,7 @@ final class AppModel {
     @ObservationIgnored private var stopping = false
     @ObservationIgnored private var startAfterStop = false
     @ObservationIgnored private var connectAfterStop = false
+    @ObservationIgnored private var quitting = false
     @ObservationIgnored private var streamSecondsAccumulator = 0
     @ObservationIgnored private var currentSessionStreamSeconds = 0
     @ObservationIgnored private var currentSessionCounted = false
@@ -157,7 +161,7 @@ final class AppModel {
         BBLogMessage("Blue Bloom \(Self.versionDescription) started on macOS \(Self.osVersion) (\(Self.osBuild)), \(Self.macModel)")
         // The driver publishes the virtual device only while Blue Bloom runs (GitHub issue #3); it appears shortly after the first
         // beat, and refreshSystemState starts the controller then
-        VirtualDeviceKeepAlive.start()
+        if usesVirtualDevice { VirtualDeviceKeepAlive.start() }
         refreshSystemState()
         applySampleRateMode()
         ticker = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
@@ -192,7 +196,6 @@ final class AppModel {
         bluetoothReady = true
         BBLogMessage("Bluetooth available (authorization status \(CBManager.authorization.rawValue))")
         devices.activate()
-        guard virtualDeviceReady, settings.enabled else { return }
         if autoConnect { BBLogMessage("Auto-connect (test harness): connecting without waiting for the headphones") }
         startController(connect: autoConnect)
     }
@@ -299,7 +302,7 @@ final class AppModel {
     // Otherwise only wait for the headphones to connect to this Mac by themselves (StreamController never connects on its own)
     func startController(connect: Bool = false) {
         // Demo/snapshot mode never touches real Bluetooth
-        guard !Snapshot.isActive else { return }
+        guard !Snapshot.isActive, !changingCaptureMode, !quitting, !uninstalling else { return }
         if stopping {
             startAfterStop = true
             connectAfterStop = connectAfterStop || connect
@@ -313,11 +316,11 @@ final class AppModel {
             status = .system
             return
         }
-        guard virtualDeviceReady else {
+        guard settings.audioCaptureMode.canStart(virtualDeviceReady: virtualDeviceReady) else {
             BBLogMessage("Virtual device missing, not enabling yet")
             return
         }
-        let controller = StreamController(device: device, virtualDevice: true)
+        let controller = StreamController(device: device, virtualDevice: usesVirtualDevice)
         controller.optionsProvider = { [weak self] in
             MainActor.assumeIsolated { self?.codecOptions(for: address) ?? CodecOptions() }
         }
@@ -337,15 +340,17 @@ final class AppModel {
         controller.remoteVolumeHandler = { [weak self] volume in
             MainActor.assumeIsolated {
                 self?.remoteVolume = Int(volume)
-                if self?.settings.volumeSync == true || volume < 0 { self?.volumeSync.remoteVolumeChanged(volume) }
+                if self?.usesVirtualDevice == true, self?.settings.volumeSync == true || volume < 0 {
+                    self?.volumeSync.remoteVolumeChanged(volume)
+                }
             }
         }
         controller.remoteOperationHandler = { [weak self] operation in
-            MainActor.assumeIsolated { MediaKeys.handle(operation, volume: self?.volumeSync) }
+            MainActor.assumeIsolated { MediaKeys.handle(operation, volume: self?.usesVirtualDevice == true ? self?.volumeSync : nil) }
         }
         volumeSync.sendVolumeHandler = { [weak self, weak controller] volume in
             MainActor.assumeIsolated {
-                guard self?.settings.volumeSync == true else { return false }
+                guard self?.usesVirtualDevice == true, self?.settings.volumeSync == true else { return false }
                 return controller?.setRemoteVolume(volume) ?? false
             }
         }
@@ -369,7 +374,7 @@ final class AppModel {
                 if self.controller === controller {
                     self.controller = nil
                     self.remoteControlBlocked = false
-                    self.volumeSync.remoteVolumeChanged(-1)
+                    if self.usesVirtualDevice { self.volumeSync.remoteVolumeChanged(-1) }
                     self.statusChanged(.stopped, rate: 0, battery: -1)
                 }
                 self.stopping = false
@@ -391,6 +396,7 @@ final class AppModel {
     private func codecOptions(for address: String) -> CodecOptions {
         let record = devices.record(address)
         let options = settings.codecOptions(preferred: record.preferredCodec)
+        if !usesVirtualDevice { options.maxSampleRate = 0 }
         options.maxKbps = Dictionary(uniqueKeysWithValues: record.maxKbps.map { (CodecID(rawValue: $0.key), NSNumber(value: $0.value)) })
         return options
     }
@@ -441,11 +447,12 @@ final class AppModel {
 
     // Connect / Retry: the user asks to connect the current headphones now
     func connectNow() {
+        guard !changingCaptureMode else { return }
         if let controller { controller.connectNow() } else { startController(connect: true) }
     }
 
     // Nothing is connecting: offer to connect (after a failed attempt, to retry)
-    var canConnect: Bool { [.standby, .waitingHeadset, .busy, .failed].contains(status) }
+    var canConnect: Bool { !changingCaptureMode && [.standby, .waitingHeadset, .busy, .failed, .captureFailed].contains(status) }
 
     // Every second: bitrate graph, session info, system state
     private func tick() {
@@ -502,13 +509,13 @@ final class AppModel {
         guard !Snapshot.isActive else { return }
         driverState = DriverManager.state
         let wasReady = virtualDeviceReady
-        virtualDeviceReady = AudioOutput.virtualDevice != nil
-        let virtual = AudioOutput.virtualDevice
+        let virtual = usesVirtualDevice ? AudioOutput.virtualDevice : nil
+        virtualDeviceReady = virtual != nil
         deviceRate = virtual.flatMap(AudioOutput.nominalSampleRate(of:)) ?? 0
         let sampleFormat = virtual.flatMap(AudioOutput.outputSampleFormat(of:))
         deviceBitDepth = sampleFormat?.bits ?? 0
         deviceFloat = sampleFormat?.isFloat ?? false
-        blueBloomIsOutput = AudioOutput.isBlueBloomDefault
+        blueBloomIsOutput = usesVirtualDevice && AudioOutput.isBlueBloomDefault
         outputName = AudioOutput.defaultOutputName
         let now = Date()
         if now.timeIntervalSince(lastWiFiCheck) >= 5 {
@@ -540,7 +547,7 @@ final class AppModel {
     // On connecting (streaming starts or idle suspend) switch the output to Blue Bloom, only this once; if the user changes it manually afterwards, don't take it back;
     // when disconnected for more than 3 s (headphones off, out of range) or handed to macOS, restore the previous output so there is still sound
     private func updateOutputRouting(previous: LinkStatus? = nil) {
-        guard settings.autoSwitchOutput else { return }
+        guard usesVirtualDevice, !changingCaptureMode, settings.autoSwitchOutput else { return }
         let connected = status == .streaming || status == .idle
         if connected {
             linkDownSince = nil
@@ -589,12 +596,40 @@ final class AppModel {
     }
 
     func useBlueBloomOutput() {
+        guard usesVirtualDevice, !changingCaptureMode else { return }
         AudioOutput.switchToBlueBloom()
         switchedOutput = true
         refreshSystemState()
     }
 
     // MARK: User actions
+
+    func setAudioCaptureMode(_ mode: AudioCaptureMode) {
+        guard settings.audioCaptureMode != mode, !changingCaptureMode, !installingDriver, !uninstalling else { return }
+        if Snapshot.isActive {
+            settings.audioCaptureMode = mode
+            return
+        }
+
+        let reconnect = isConnected || status == .connecting || activeDevice?.isConnected == true
+        changingCaptureMode = true
+        stopController { [weak self] in
+            guard let self else { return }
+            let finish = {
+                guard !self.quitting else {
+                    self.changingCaptureMode = false
+                    return
+                }
+                self.settings.audioCaptureMode = mode
+                if mode.usesVirtualDevice { VirtualDeviceKeepAlive.start() } else { VirtualDeviceKeepAlive.stop() }
+                self.applySampleRateMode()
+                self.refreshSystemState()
+                self.changingCaptureMode = false
+                self.startController(connect: reconnect)
+            }
+            if mode.usesVirtualDevice { finish() } else { self.restoreOutput(evenIfChosenByUser: true, then: finish) }
+        }
+    }
 
     func setEnabled(_ enabled: Bool) {
         settings.enabled = enabled
@@ -610,6 +645,7 @@ final class AppModel {
     }
 
     func activate(_ device: BluetoothDevice) {
+        guard !changingCaptureMode else { return }
         // Choosing the current headphones again connects them, if nothing is connecting yet
         if device.address == settings.activeDevice, controller != nil {
             if canConnect { connectNow() }
@@ -656,7 +692,7 @@ final class AppModel {
     // Uninstall: close the stream and release the headphones first, then delete the driver (needs the administrator password; cancelling aborts it all and resumes streaming), then remove the login item,
     // settings and log, move the app to the Trash and quit
     func uninstall() {
-        guard !Snapshot.isActive, !uninstalling else { return }
+        guard !Snapshot.isActive, !uninstalling, !changingCaptureMode else { return }
         uninstalling = true
         BBLogMessage("Starting uninstall")
         awdlClient.releaseSync()
@@ -689,7 +725,7 @@ final class AppModel {
     }
 
     func installDriver() {
-        guard !Snapshot.isActive else { return }
+        guard !Snapshot.isActive, usesVirtualDevice, !changingCaptureMode else { return }
         installingDriver = true
         driverError = nil
         stopController { [weak self] in
@@ -942,6 +978,7 @@ final class AppModel {
 
     // Before quitting, close the stream and hand back the headphones and sound output
     func prepareForQuit(_ done: @escaping () -> Void) {
+        quitting = true
         awdlClient.releaseSync()
         awdlSuppressed = false
         batteryPublisher.remove()
@@ -1016,7 +1053,7 @@ final class AppModel {
     }
 
     func applySampleRateMode() {
-        if settings.sampleRateMode == .followSource {
+        if usesVirtualDevice, settings.sampleRateMode == .followSource {
             if rateMonitor == nil {
                 let monitor = SourceRateMonitor()
                 monitor.formatHandler = { [weak self] rate, bits in

@@ -251,5 +251,15 @@
   "Enjoying Blue Bloom?": "¿Te gusta Blue Bloom?",
   "A star on GitHub helps others find it.": "Una estrella en GitHub ayuda a otros a encontrarlo.",
   "No Thanks": "No, gracias",
-  "Blue Bloom only connects to GitHub to check for updates (can be turned off in General settings). It collects no data; its log stays on this Mac.": "Blue Bloom solo se conecta a GitHub para buscar actualizaciones (puede desactivarse en General). No recopila datos; su registro permanece en este Mac."
+  "Blue Bloom only connects to GitHub to check for updates (can be turned off in General settings). It collects no data; its log stays on this Mac.": "Blue Bloom solo se conecta a GitHub para buscar actualizaciones (puede desactivarse en General). No recopila datos; su registro permanece en este Mac.",
+  "Allow Blue Bloom in System Settings › Privacy & Security › Screen & System Audio Recording, then retry. If access is already allowed, check the log for details.": "Permite el acceso de Blue Bloom en Ajustes del Sistema › Privacidad y seguridad › Grabación de pantalla y audio del sistema y vuelve a intentarlo. Si ya tiene acceso, consulta el registro.",
+  "Audio capture": "Captura de audio",
+  "Capture system audio with macOS permission. No administrator password is required.": "Captura el audio del sistema con permiso de macOS. No se necesita una contraseña de administrador.",
+  "Couldn't capture system audio": "No se pudo capturar el audio del sistema",
+  "Driverless": "Sin controlador",
+  "Driverless mode follows the system output’s sample rate. Adjust volume on your headphones.": "El modo sin controlador usa la frecuencia de muestreo de la salida del sistema. Ajusta el volumen en los auriculares.",
+  "Use Driverless": "Usar sin controlador",
+  "Use driverless audio": "Usar audio sin controlador",
+  "Virtual audio device": "Dispositivo de audio virtual",
+  "You can capture system audio with macOS permission or install a virtual audio device with an administrator password.": "Puedes capturar el audio del sistema con permiso de macOS o instalar un dispositivo de audio virtual con una contraseña de administrador."
 }

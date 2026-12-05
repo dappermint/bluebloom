@@ -378,7 +378,7 @@ NSString *A2DPDeviceIdentity(IOBluetoothDevice *device) {
         _systemAudio = _useVirtualDevice ? [[SystemAudioSource alloc] initWithDeviceUID:VirtualDeviceUID sampleRate:0 error:&error]
                                          : [[SystemAudioSource alloc] initWithError:&error];
         if (!_systemAudio) {
-            [self stopWithReason:error exitCode:7];
+            [self stopWithCaptureError:error];
             return;
         }
         BBLog(@"System audio source: %@", _systemAudio.formatDescription);
@@ -1864,7 +1864,7 @@ static const double kQuietPollInterval = 0.02;
         if (_systemAudio) {
             NSString *error = nil;
             if (![_systemAudio start:&error]) {
-                [self stopWithReason:error exitCode:7];
+                [self stopWithCaptureError:error];
                 return;
             }
             source = _systemAudio;
@@ -2275,7 +2275,7 @@ static const double kQuietPollInterval = 0.02;
     _systemAudio = _useVirtualDevice ? [[SystemAudioSource alloc] initWithDeviceUID:VirtualDeviceUID sampleRate:rate error:&error]
                                      : [[SystemAudioSource alloc] initWithError:&error];
     if (!_systemAudio) {
-        [self stopWithReason:error exitCode:7];
+        [self stopWithCaptureError:error];
         return NO;
     }
     [self watchSampleRate];
@@ -2326,6 +2326,12 @@ static const double kQuietPollInterval = 0.02;
 }
 
 #pragma mark Shutdown
+
+- (void)stopWithCaptureError:(NSString *)reason {
+    BOOL tapFailed = _useSystemAudio && !_useVirtualDevice;
+    if (tapFailed && _signal) _handToSystem = YES;
+    [self stopWithReason:reason exitCode:tapFailed ? SourceExitCaptureFailed : 7];
+}
 
 - (void)stopWithReason:(NSString *)reason exitCode:(int)exitCode {
     if (_stopping) return;

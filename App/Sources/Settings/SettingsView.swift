@@ -68,6 +68,7 @@ struct GeneralPane: View {
                     Text("Switch sound output automatically")
                     Text("Use Blue Bloom while streaming, and go back to the previous output when the headphones disconnect.")
                 }
+                .disabled(!model.usesVirtualDevice)
                 Picker(selection: $settings.menuBarStyle) {
                     Text("Icon only").tag(MenuBarStyle.icon)
                     Text("Icon and codec").tag(MenuBarStyle.codec)
@@ -239,6 +240,16 @@ struct AudioPane: View {
         @Bindable var settings = model.settings
         Form {
             Section {
+                Picker(selection: Binding(get: { settings.audioCaptureMode }, set: { model.setAudioCaptureMode($0) })) {
+                    Text("Virtual audio device").tag(AudioCaptureMode.virtualDevice)
+                    Text("Driverless").tag(AudioCaptureMode.systemAudio)
+                } label: {
+                    Text("Audio capture")
+                    Text("Driverless mode follows the system output’s sample rate. Adjust volume on your headphones.")
+                }
+                .disabled(model.changingCaptureMode || model.installingDriver || model.uninstalling)
+            }
+            Section {
                 Picker(selection: Binding(get: { settings.sampleRateMode }, set: { settings.sampleRateMode = $0; model.applySampleRateMode() })) {
                     Text("Match the source").tag(SampleRateMode.followSource)
                     Text("Highest the codec supports").tag(SampleRateMode.highest)
@@ -291,6 +302,7 @@ struct AudioPane: View {
             } header: {
                 Text("Format")
             }
+            .disabled(!model.usesVirtualDevice)
             Section {
                 Toggle(isOn: $settings.volumeSync) {
                     Text("Sync volume with the headphones")
@@ -299,6 +311,7 @@ struct AudioPane: View {
             } header: {
                 Text("Playback")
             }
+            .disabled(!model.usesVirtualDevice)
         }
         .formStyle(.grouped)
         .frame(height: 440)
@@ -423,7 +436,7 @@ struct AdvancedPane: View {
                 HStack {
                     Spacer()
                     Button(model.driverState == .current ? "Reinstall…" : "Install…") { model.installDriver() }
-                        .disabled(model.installingDriver)
+                        .disabled(!model.usesVirtualDevice || model.installingDriver || model.changingCaptureMode)
                     Button("Sound Settings…") { model.openSoundSettings() }
                 }
             } header: {

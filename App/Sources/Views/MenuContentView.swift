@@ -73,7 +73,7 @@ extension AppModel {
         if bluetoothDenied { return String(localized: "Bluetooth access is off for Blue Bloom") }
         if !bluetoothReady { return String(localized: "Waiting for Bluetooth permission…") }
         guard devices.bluetoothOn else { return String(localized: "Bluetooth is off") }
-        if driverState != .current { return String(localized: "Finish setup to start") }
+        if usesVirtualDevice, driverState != .current { return String(localized: "Finish setup to start") }
         guard let device = activeDevice else { return String(localized: "Choose your headphones below") }
         let name = device.name
         switch status {
@@ -84,6 +84,7 @@ extension AppModel {
         case .connecting: return String(localized: "Connecting to \(name)…")
         case .waitingHeadset: return String(localized: "Waiting for \(name)…")
         case .failed: return String(localized: "Couldn't connect to \(name)")
+        case .captureFailed: return String(localized: "Couldn't capture system audio")
         case .busy: return String(localized: "\(name) is in use by another device")
         case .system: return String(localized: "\(name) is using macOS Bluetooth audio")
         case .standby:
@@ -184,7 +185,7 @@ struct SetupCard: View {
                         if let action = step.action {
                             Button(step.button, action: action)
                                 .controlSize(.small)
-                                .disabled((model.installingDriver && step.id == "driver")
+                                .disabled(((model.installingDriver || model.changingCaptureMode) && (step.id == "driver" || step.id == "driverless"))
                                           || (model.installingAwdlHelper && step.id == "awdlHelper"))
                         }
                     }
@@ -230,17 +231,24 @@ struct SetupCard: View {
                               symbol: "antenna.radiowaves.left.and.right.slash", tint: .orange, button: "Open…",
                               action: model.openBluetoothSettings))
         }
-        switch model.driverState {
-        case .missing:
-            steps.append(Step(id: "driver", title: "Install the Blue Bloom audio device",
-                              detail: "Apps play into it and Blue Bloom streams it to your headphones. Requires an administrator password.",
-                              symbol: "hifispeaker.badge.plus", tint: .blue, button: "Install", action: model.installDriver))
-        case .outdated:
-            steps.append(Step(id: "driver", title: "Update the Blue Bloom audio device",
-                              detail: "A newer version comes with this app. Requires an administrator password.",
-                              symbol: "arrow.down.circle", tint: .blue, button: "Update", action: model.installDriver))
-        case .current:
-            break
+        if model.usesVirtualDevice {
+            switch model.driverState {
+            case .missing:
+                steps.append(Step(id: "driver", title: "Install the Blue Bloom audio device",
+                                  detail: "Apps play into it and Blue Bloom streams it to your headphones. Requires an administrator password.",
+                                  symbol: "hifispeaker.badge.plus", tint: .blue, button: "Install", action: model.installDriver))
+            case .outdated:
+                steps.append(Step(id: "driver", title: "Update the Blue Bloom audio device",
+                                  detail: "A newer version comes with this app. Requires an administrator password.",
+                                  symbol: "arrow.down.circle", tint: .blue, button: "Update", action: model.installDriver))
+            case .current:
+                break
+            }
+            if model.driverState != .current {
+                steps.append(Step(id: "driverless", title: "Use driverless audio",
+                                  detail: "Capture system audio with macOS permission. No administrator password is required.",
+                                  symbol: "waveform", tint: .blue, button: "Use Driverless", action: { model.setAudioCaptureMode(.systemAudio) }))
+            }
         }
         // Informational only: an outdated helper keeps suppressing AWDL, so this neither gates the headline nor playback
         if model.settings.pauseAWDLWhileStreaming, model.awdlHelperState == .outdated {
@@ -252,7 +260,7 @@ struct SetupCard: View {
             steps.append(Step(id: "device", title: "Pick your headphones", detail: "Click a device below, or add new headphones.",
                               symbol: "headphones", tint: .purple))
         }
-        if model.driverState == .current, model.isConnected, !model.blueBloomIsOutput, !model.settings.autoSwitchOutput {
+        if model.usesVirtualDevice, model.driverState == .current, model.isConnected, !model.blueBloomIsOutput, !model.settings.autoSwitchOutput {
             steps.append(Step(id: "output", title: "Send sound to Blue Bloom", detail: "Select Blue Bloom as the sound output.",
                               symbol: "speaker.wave.2", tint: .green, button: "Use", action: model.useBlueBloomOutput))
         }
@@ -319,7 +327,7 @@ struct NowPlayingCard: View {
     private func streamDetails(_ configuration: CodecConfiguration) -> some View {
         let info = CodecInfo.of(configuration.codec)
         let showsFallback = model.fallbackCodec != nil && model.fallbackReason != .none
-        let showsVolume = model.isStreaming && model.remoteControlBlocked && model.settings.volumeSync
+        let showsVolume = model.usesVirtualDevice && model.isStreaming && model.remoteControlBlocked && model.settings.volumeSync
         let showsDropouts = model.fixedRateDropouts
         let showsWiFi24 = model.wifiOn24GHz && model.isConnected
         VStack(alignment: .leading, spacing: 12) {
@@ -385,7 +393,7 @@ struct NowPlayingCard: View {
     }
 
     private var deviceFormat: String? {
-        guard model.isStreaming, model.deviceRate > 0 else { return nil }
+        guard model.usesVirtualDevice, model.isStreaming, model.deviceRate > 0 else { return nil }
         return Format.deviceFormat(rate: model.deviceRate, bits: model.deviceBitDepth, isFloat: model.deviceFloat)
     }
 
@@ -426,6 +434,7 @@ struct NowPlayingCard: View {
         case .connecting: return String(localized: "Connecting…")
         case .waitingHeadset: return String(localized: "Waiting for the headphones")
         case .failed: return String(localized: "Couldn't connect")
+        case .captureFailed: return String(localized: "Couldn't capture system audio")
         case .busy: return String(localized: "In use by another device")
         case .system: return String(localized: "Connected through macOS")
         case .standby where model.activeDevice?.isConnected == true: return String(localized: "Connected through macOS")
@@ -442,6 +451,8 @@ struct NowPlayingCard: View {
         // Connected, but the headphones refuse to set up a stream: multipoint headphones are giving their audio to another device
         case .busy:
             return "The headphones are playing from another device, such as your phone. Pause or disconnect it there, then retry."
+        case .captureFailed:
+            return "Allow Blue Bloom in System Settings › Privacy & Security › Screen & System Audio Recording, then retry. If access is already allowed, check the log for details."
         // Waiting for the headphones to connect by themselves: Blue Bloom doesn't connect on its own
         case .standby where model.activeDevice?.isConnected != true:
             return "Blue Bloom takes over when the headphones connect to this Mac, for example when you turn them on."
@@ -454,7 +465,7 @@ struct NowPlayingCard: View {
         switch model.status {
         case .streaming: return .green
         case .idle: return .mint
-        case .connecting, .waitingHeadset, .failed, .busy: return .orange
+        case .connecting, .waitingHeadset, .failed, .captureFailed, .busy: return .orange
         case .system: return .blue
         case .standby where model.activeDevice?.isConnected == true: return .blue
         default: return .gray
@@ -852,7 +863,7 @@ struct OutputRow: View {
 
     // Nothing to say when the output is already Blue Bloom; only shown when it isn't, as a reminder with a switch button
     var body: some View {
-        if model.driverState == .current, !model.blueBloomIsOutput {
+        if model.usesVirtualDevice, model.driverState == .current, !model.blueBloomIsOutput {
             HStack(spacing: 8) {
                 Image(systemName: model.blueBloomIsOutput ? "speaker.wave.2.fill" : "speaker.wave.2")
                     .foregroundStyle(model.blueBloomIsOutput ? Color.accentColor : .secondary)

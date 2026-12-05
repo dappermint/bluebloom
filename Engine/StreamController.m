@@ -124,6 +124,10 @@
         [self report:LinkStatusSystem rate:0 battery:-1];
         return;
     }
+    if (exitCode == SourceExitCaptureFailed) {
+        [self report:LinkStatusCaptureFailed rate:0 battery:-1];
+        return;
+    }
     if (exitCode == SourceExitRetryNow) {
         [self launch];
         return;
